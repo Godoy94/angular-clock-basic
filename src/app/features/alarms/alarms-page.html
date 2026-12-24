@@ -1,0 +1,97 @@
+<header class="page-header">
+  <h1>Alarmes</h1>
+  <p>Crie alarmes com repetição por dia da semana. Eles ficam salvos no seu navegador. Horário local: <strong class="mono">{{ localTime() }}</strong></p>
+</header>
+
+<div class="layout">
+  <section class="card" aria-labelledby="new-alarm-title">
+    <h2 id="new-alarm-title">Novo alarme</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="alarm-time">Horário</label>
+        <input id="alarm-time" type="time" formControlName="time" required />
+        @if (form.controls.time.invalid && form.controls.time.touched) {
+          <span class="error" role="alert">Informe um horário válido.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="alarm-label">Nome (opcional)</label>
+        <input id="alarm-label" type="text" formControlName="label" maxlength="40" placeholder="Ex.: Acordar" />
+        @if (form.controls.label.invalid && form.controls.label.touched) {
+          <span class="error" role="alert">Use no máximo 40 caracteres.</span>
+        }
+      </div>
+
+      <fieldset class="days">
+        <legend>Repetir</legend>
+        <div class="days__list">
+          @for (day of weekdays; track day.value) {
+            <button
+              type="button"
+              class="day"
+              [class.day--active]="isDaySelected(day.value)"
+              [attr.aria-pressed]="isDaySelected(day.value)"
+              [attr.aria-label]="day.long"
+              (click)="toggleDay(day.value)"
+            >
+              {{ day.short }}
+            </button>
+          }
+        </div>
+        <div class="days__quick">
+          <button type="button" class="link-btn" (click)="setDays([1, 2, 3, 4, 5])">Dias úteis</button>
+          <button type="button" class="link-btn" (click)="setDays([0, 1, 2, 3, 4, 5, 6])">Todos os dias</button>
+          <button type="button" class="link-btn" (click)="setDays([])">Uma vez</button>
+        </div>
+        <p class="hint">{{ describe(selectedDays()) }}</p>
+      </fieldset>
+
+      <button type="submit" class="btn btn--primary">Salvar alarme</button>
+    </form>
+  </section>
+
+  <section class="list" aria-labelledby="alarms-title">
+    <h2 id="alarms-title">Meus alarmes ({{ alarmsService.alarms().length }})</h2>
+    <p class="next" role="status">{{ nextAlarmText() }}</p>
+    <p class="feedback" role="status" aria-live="polite">{{ feedback() }}</p>
+
+    @if (alarmsService.sorted().length === 0) {
+      <div class="card empty">
+        <span aria-hidden="true">⏰</span>
+        <p>Nenhum alarme cadastrado ainda.</p>
+      </div>
+    } @else {
+      <ul class="alarms">
+        @for (alarm of alarmsService.sorted(); track alarm.id) {
+          <li class="card alarm" [class.alarm--off]="!alarm.enabled">
+            <div>
+              <p class="alarm__time mono">{{ formatAlarmTime(alarm.time) }}</p>
+              <p class="alarm__label">{{ alarm.label }}</p>
+              <p class="alarm__days">{{ describe(alarm.days) }}</p>
+            </div>
+            <div class="alarm__actions">
+              <label class="switch">
+                <input
+                  type="checkbox"
+                  [checked]="alarm.enabled"
+                  (change)="toggle(alarm)"
+                  [attr.aria-label]="(alarm.enabled ? 'Desativar' : 'Ativar') + ' alarme ' + alarm.label"
+                />
+                <span class="switch__slider" aria-hidden="true"></span>
+              </label>
+              <button
+                type="button"
+                class="btn btn--danger btn--sm"
+                (click)="remove(alarm)"
+                [attr.aria-label]="'Remover alarme ' + alarm.label"
+              >
+                Remover
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>

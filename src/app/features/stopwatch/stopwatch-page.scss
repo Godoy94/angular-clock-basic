@@ -1,0 +1,74 @@
+.stopwatch {
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+}
+
+.stopwatch__display {
+  display: block;
+  font-size: clamp(3rem, 12vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
+}
+
+.stopwatch__state {
+  color: var(--muted);
+  margin: 0.5rem 0 1.5rem;
+}
+
+.stopwatch__actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn--lg {
+  min-width: 130px;
+  padding: 0.8rem 1.5rem;
+  font-size: 1.05rem;
+}
+
+.laps {
+  margin-top: 1.5rem;
+}
+
+.laps h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+tr.best td {
+  color: var(--accent-strong);
+}
+
+tr.worst td {
+  color: var(--danger);
+}
+
+.tag {
+  font-size: 0.7rem;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-family: 'Inter', sans-serif;
+}

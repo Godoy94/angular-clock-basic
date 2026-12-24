@@ -1,0 +1,117 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.timer {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+}
+
+.ring {
+  width: min(340px, 80vw);
+  height: auto;
+  transform: rotate(-90deg);
+}
+
+.ring__track {
+  fill: none;
+  stroke: var(--surface-2);
+  stroke-width: 10;
+}
+
+.ring__progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.15s linear;
+}
+
+.timer__center {
+  position: absolute;
+  text-align: center;
+}
+
+.timer__display {
+  display: block;
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+  font-weight: 700;
+}
+
+.timer__status {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+.timer--finished .ring__progress {
+  stroke: var(--danger);
+}
+
+.timer--finished .timer__display {
+  color: var(--danger);
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer--finished .timer__display { animation: none; }
+}
+
+.controls-card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.controls-card h2 + form,
+.presets {
+  margin-bottom: 1.5rem;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.inputs input {
+  font-size: 1.3rem;
+  text-align: center;
+  font-family: 'Tektur', 'Inter', monospace;
+}
+
+form .error {
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn--lg {
+  min-width: 130px;
+  padding: 0.8rem 1.4rem;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,75 @@
+<header class="page-header">
+  <h1>Temporizador</h1>
+  <p>Contagem regressiva com predefinições rápidas ou tempo personalizado.</p>
+</header>
+
+<div class="layout">
+  <section class="card timer" [class.timer--finished]="status() === 'finished'" aria-label="Temporizador">
+    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="ring__track" cx="100" cy="100" r="90" />
+      <circle
+        class="ring__progress"
+        cx="100"
+        cy="100"
+        r="90"
+        [attr.stroke-dasharray]="circumference"
+        [attr.stroke-dashoffset]="dashOffset()"
+      />
+    </svg>
+    <div class="timer__center">
+      <output class="timer__display mono" aria-live="off">{{ display() }}</output>
+      <p class="timer__status" role="status" aria-live="polite">{{ statusLabel() }}</p>
+    </div>
+  </section>
+
+  <section class="card controls-card">
+    @if (status() === 'idle') {
+      <h2>Predefinições</h2>
+      <div class="presets">
+        @for (preset of presets; track preset.seconds) {
+          <button type="button" class="btn btn--ghost" (click)="applyPreset(preset.seconds)">{{ preset.label }}</button>
+        }
+      </div>
+
+      <h2>Tempo personalizado</h2>
+      <form [formGroup]="form" (ngSubmit)="startFromForm()" novalidate>
+        <div class="inputs">
+          <div class="field">
+            <label for="timer-hours">Horas</label>
+            <input id="timer-hours" type="number" min="0" max="23" formControlName="hours" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="timer-minutes">Minutos</label>
+            <input id="timer-minutes" type="number" min="0" max="59" formControlName="minutes" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="timer-seconds">Segundos</label>
+            <input id="timer-seconds" type="number" min="0" max="59" formControlName="seconds" inputmode="numeric" />
+          </div>
+        </div>
+        @if (form.invalid && form.touched) {
+          <p class="error" role="alert">Informe valores válidos: horas de 0 a 23, minutos e segundos de 0 a 59.</p>
+        }
+        @if (form.hasError('zero')) {
+          <p class="error" role="alert">O tempo precisa ser maior que zero.</p>
+        }
+        <button type="submit" class="btn btn--primary btn--lg">Iniciar</button>
+      </form>
+    } @else {
+      <h2>Controles</h2>
+      <div class="actions">
+        @if (status() === 'running') {
+          <button type="button" class="btn btn--primary btn--lg" (click)="pause()">Pausar</button>
+        } @else if (status() === 'paused') {
+          <button type="button" class="btn btn--primary btn--lg" (click)="resume()">Continuar</button>
+        }
+        @if (status() !== 'finished') {
+          <button type="button" class="btn btn--ghost btn--lg" (click)="addMinute()">+1 minuto</button>
+        }
+        <button type="button" class="btn btn--danger btn--lg" (click)="reset()">
+          {{ status() === 'finished' ? 'Concluir' : 'Cancelar' }}
+        </button>
+      </div>
+    }
+  </section>
+</div>

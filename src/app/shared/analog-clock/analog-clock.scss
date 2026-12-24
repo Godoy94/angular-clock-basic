@@ -1,0 +1,68 @@
+:host {
+  display: inline-block;
+}
+
+.analog {
+  width: min(320px, 70vw);
+  height: auto;
+  filter: drop-shadow(0 12px 24px var(--shadow));
+}
+
+.analog--sm {
+  width: 84px;
+  filter: none;
+}
+
+.face {
+  fill: var(--clock-face);
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.tick {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.tick--major {
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+.number {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.hand {
+  stroke-linecap: round;
+  transition: transform 0.2s cubic-bezier(0.4, 2.1, 0.6, 1);
+}
+
+.hand--hour {
+  stroke: var(--text);
+  stroke-width: 6;
+}
+
+.hand--minute {
+  stroke: var(--text);
+  stroke-width: 4;
+}
+
+.hand--second {
+  stroke: var(--accent-strong);
+  stroke-width: 2;
+}
+
+.pin {
+  fill: var(--accent-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand {
+    transition: none;
+  }
+}

@@ -1,0 +1,101 @@
+<header class="page-header">
+  <h1>Relógios mundiais</h1>
+  <p>Acompanhe o horário das principais cidades do mundo em relação a Brasília ({{ brasiliaTime() }}).</p>
+</header>
+
+<div class="layout">
+  <aside class="card picker" aria-labelledby="picker-title">
+    <h2 id="picker-title">Adicionar cidade</h2>
+    <div class="field">
+      <label for="world-search">Buscar cidade, país ou fuso</label>
+      <input
+        id="world-search"
+        type="search"
+        [formControl]="searchControl"
+        placeholder="Ex.: Tóquio, Portugal, Asia..."
+        autocomplete="off"
+      />
+    </div>
+
+    <ul class="results" aria-label="Cidades disponíveis">
+      @for (option of results(); track option.timeZone + option.city) {
+        <li>
+          <span class="results__name">
+            <strong>{{ option.city }}</strong>
+            <small>{{ option.country }}</small>
+          </span>
+          <button
+            type="button"
+            class="btn btn--ghost btn--sm"
+            [disabled]="option.added"
+            (click)="add(option)"
+            [attr.aria-label]="option.added ? option.city + ' já adicionada' : 'Adicionar ' + option.city"
+          >
+            {{ option.added ? 'Adicionada' : '+ Adicionar' }}
+          </button>
+        </li>
+      } @empty {
+        <li class="results__empty">Nenhuma cidade encontrada para “{{ searchControl.value }}”.</li>
+      }
+    </ul>
+  </aside>
+
+  <section class="list" aria-labelledby="list-title">
+    <div class="list__header">
+      <h2 id="list-title">Minhas cidades ({{ clocks().length }})</h2>
+      <button type="button" class="btn btn--ghost btn--sm" (click)="restoreDefaults()">Restaurar padrão</button>
+    </div>
+
+    <p class="feedback" role="status" aria-live="polite">{{ feedback() }}</p>
+
+    @if (clocks().length === 0) {
+      <div class="card empty">
+        <span aria-hidden="true">🌐</span>
+        <p>Você ainda não tem cidades. Use a busca ao lado para adicionar.</p>
+      </div>
+    } @else {
+      <ul class="grid">
+        @for (clock of clocks(); track clock.id) {
+          <li class="card clock-card">
+            <app-analog-clock
+              size="sm"
+              [hour]="clock.hour"
+              [minute]="clock.minute"
+              [second]="clock.second"
+              [label]="'Relógio analógico de ' + clock.city"
+            />
+            <div class="clock-card__info">
+              <h3>
+                <span aria-hidden="true">{{ clock.daytime ? '☀️' : '🌙' }}</span>
+                {{ clock.city }}
+              </h3>
+              <small>{{ clock.country }}</small>
+              <p class="clock-card__time mono">
+                {{ clock.time }}
+                @if (clock.period) {
+                  <span class="clock-card__period">{{ clock.period }}</span>
+                }
+              </p>
+              <p class="clock-card__meta">
+                {{ clock.date }}
+                @if (clock.dayShift; as shift) {
+                  <span class="chip">{{ shift }}</span>
+                }
+              </p>
+              <p class="clock-card__meta">{{ clock.offset }} · {{ clock.diff }} em relação a Brasília</p>
+            </div>
+            <button
+              type="button"
+              class="remove"
+              (click)="remove(clock)"
+              [attr.aria-label]="'Remover ' + clock.city"
+              title="Remover"
+            >
+              <span aria-hidden="true">✕</span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>

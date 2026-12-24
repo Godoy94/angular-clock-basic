@@ -1,0 +1,59 @@
+<section class="hero">
+  <header class="page-header hero__header">
+    <p class="greeting">{{ greeting() }}! Agora em Brasília são:</p>
+    <h1>Horário de Brasília</h1>
+  </header>
+
+  <div class="hero__grid">
+    <div class="analog-wrap">
+      <app-analog-clock
+        [hour]="parts().hour"
+        [minute]="parts().minute"
+        [second]="parts().second"
+        [label]="analogLabel()"
+      />
+    </div>
+
+    <div class="digital">
+      <div
+        class="clock-display"
+        role="timer"
+        aria-live="off"
+        [attr.aria-label]="'Horário de Brasília: ' + time().hours + ':' + time().minutes + ':' + time().seconds + (time().period ? ' ' + time().period : '')"
+      >
+        <div class="clock-content" data-testid="hours">{{ time().hours }}</div>
+        <span class="colon" aria-hidden="true">:</span>
+        <div class="clock-content" data-testid="minutes">{{ time().minutes }}</div>
+        <span class="colon" aria-hidden="true">:</span>
+        <div class="clock-content" data-testid="seconds">{{ time().seconds }}</div>
+        @if (time().period; as period) {
+          <span class="period" data-testid="period">{{ period }}</span>
+        }
+      </div>
+      <p class="date">{{ longDate() }}</p>
+      <p class="tz">
+        <span class="badge">{{ offset() }}</span>
+        <span class="badge">America/Sao_Paulo</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="Informações do dia">
+  <article class="card stat">
+    <span class="stat__label">Dia do ano</span>
+    <strong class="stat__value mono">{{ dayOfYear() }}</strong>
+  </article>
+  <article class="card stat">
+    <span class="stat__label">Semana ISO</span>
+    <strong class="stat__value mono">{{ weekNumber() }}</strong>
+  </article>
+  <article class="card stat">
+    <span class="stat__label">Formato</span>
+    <strong class="stat__value">{{ prefs.hourFormat() }} horas</strong>
+  </article>
+  <a class="card stat stat--link" routerLink="/mundo">
+    <span class="stat__label">Relógios mundiais</span>
+    <strong class="stat__value">{{ worldCount() }} cidade{{ worldCount() === 1 ? '' : 's' }} →</strong>
+  </a>
+</section>

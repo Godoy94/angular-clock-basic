@@ -1,0 +1,158 @@
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.picker h2,
+.list h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.results {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  max-height: 460px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.results li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.5rem;
+  border-radius: 10px;
+}
+
+.results li:hover {
+  background: var(--surface-2);
+}
+
+.results__name {
+  display: flex;
+  flex-direction: column;
+}
+
+.results__name small {
+  color: var(--muted);
+}
+
+.results__empty {
+  color: var(--muted);
+}
+
+.btn--sm {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.list__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.feedback {
+  min-height: 1.25rem;
+  margin: 0.25rem 0 0.75rem;
+  color: var(--accent-strong);
+  font-size: 0.9rem;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.clock-card {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.clock-card__info h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.clock-card__info small {
+  color: var(--muted);
+}
+
+.clock-card__time {
+  margin: 0.35rem 0 0.15rem;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.clock-card__period {
+  font-size: 0.8rem;
+  color: var(--accent-strong);
+}
+
+.clock-card__meta {
+  margin: 0.1rem 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.chip {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.remove {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: var(--danger);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.empty span {
+  font-size: 2.5rem;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .results {
+    max-height: 260px;
+  }
+}

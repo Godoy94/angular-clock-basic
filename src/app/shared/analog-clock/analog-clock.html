@@ -1,0 +1,28 @@
+<svg
+  viewBox="0 0 200 200"
+  class="analog"
+  [class.analog--sm]="size() === 'sm'"
+  role="img"
+  [attr.aria-label]="label()"
+>
+  <circle class="face" cx="100" cy="100" r="96" />
+  @for (t of ticks; track $index) {
+    <line
+      class="tick"
+      [class.tick--major]="t.major"
+      [attr.x1]="t.x1"
+      [attr.y1]="t.y1"
+      [attr.x2]="t.x2"
+      [attr.y2]="t.y2"
+    />
+  }
+  @if (size() === 'lg') {
+    @for (num of numbers; track num.n) {
+      <text class="number" [attr.x]="num.x" [attr.y]="num.y">{{ num.n }}</text>
+    }
+  }
+  <line class="hand hand--hour" x1="100" y1="100" x2="100" y2="52" [attr.transform]="'rotate(' + hourAngle() + ' 100 100)'" />
+  <line class="hand hand--minute" x1="100" y1="100" x2="100" y2="32" [attr.transform]="'rotate(' + minuteAngle() + ' 100 100)'" />
+  <line class="hand hand--second" x1="100" y1="112" x2="100" y2="26" [attr.transform]="'rotate(' + secondAngle() + ' 100 100)'" />
+  <circle class="pin" cx="100" cy="100" r="4.5" />
+</svg>

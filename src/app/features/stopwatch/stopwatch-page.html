@@ -1,0 +1,53 @@
+<header class="page-header">
+  <h1>Cronômetro</h1>
+  <p>Meça intervalos de tempo e registre voltas.</p>
+</header>
+
+<section class="card stopwatch" aria-label="Cronômetro">
+  <output class="stopwatch__display mono" aria-live="off">{{ display() }}</output>
+  <p class="stopwatch__state">
+    @if (running()) {
+      Em execução
+    } @else if (hasStarted()) {
+      Pausado
+    } @else {
+      Pronto para iniciar
+    }
+  </p>
+
+  <div class="stopwatch__actions">
+    <button type="button" class="btn btn--primary btn--lg" (click)="toggle()">
+      {{ running() ? 'Pausar' : hasStarted() ? 'Continuar' : 'Iniciar' }}
+    </button>
+    <button type="button" class="btn btn--ghost btn--lg" (click)="lap()" [disabled]="!running()">Volta</button>
+    <button type="button" class="btn btn--danger btn--lg" (click)="reset()" [disabled]="!hasStarted()">Zerar</button>
+  </div>
+</section>
+
+@if (lapsView().length > 0) {
+  <section class="card laps" aria-labelledby="laps-title">
+    <h2 id="laps-title">Voltas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Volta</th>
+          <th scope="col">Tempo da volta</th>
+          <th scope="col">Tempo total</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (lap of lapsView(); track lap.index) {
+          <tr [class.best]="lap.best" [class.worst]="lap.worst">
+            <td>#{{ lap.index }}</td>
+            <td class="mono">
+              {{ lap.lapText }}
+              @if (lap.best) { <span class="tag">melhor</span> }
+              @if (lap.worst) { <span class="tag">pior</span> }
+            </td>
+            <td class="mono">{{ lap.totalText }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+}
