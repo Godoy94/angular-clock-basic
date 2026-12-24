@@ -28,7 +28,10 @@ export class BrasiliaPage {
 
   protected readonly parts = computed(() => getZonedParts(this.ticker.now(), BRASILIA_TZ));
   protected readonly time = computed(() => formatClockTime(this.parts(), this.prefs.hourFormat()));
-  protected readonly longDate = computed(() => formatLongDate(this.ticker.now(), BRASILIA_TZ));
+  protected readonly longDate = computed(() => {
+    const d = formatLongDate(this.ticker.now(), BRASILIA_TZ);
+    return d.charAt(0).toUpperCase() + d.slice(1);
+  });
   protected readonly greeting = computed(() => dayPeriod(this.parts().hour));
   protected readonly offset = computed(() =>
     formatUtcOffset(getUtcOffsetMinutes(this.ticker.now(), BRASILIA_TZ)),
